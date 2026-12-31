@@ -12,7 +12,7 @@ def _norm_ncm(val):
     return "" if pd.isna(val) else re.sub(r"[^0-9A-Za-z]", "", str(val)).upper()
 
 def mostrar():
-    st.subheader("Comparador de Códigos y NCM")
+ st.subheader("Comparador de Códigos/NCM contra Catálogo")
 
     col1, col2 = st.columns(2)
     with col1:
