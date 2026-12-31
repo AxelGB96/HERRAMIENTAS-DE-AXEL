@@ -12,14 +12,13 @@ def _norm_ncm(val):
     return "" if pd.isna(val) else re.sub(r"[^0-9A-Za-z]", "", str(val)).upper()
 
 def mostrar():
- st.subheader("Comparador de Códigos/NCM contra Catálogo")
+    st.subheader("Comparador de Códigos/NCM contra Catálogo")
 
     col1, col2 = st.columns(2)
     with col1:
         archivo_a = st.file_uploader("1. Subí el PRIMER Excel (Base / Referencia)", type=["xlsx", "xls"], key="ncm_a")
     with col2:
         archivo_b = st.file_uploader("2. Subí el SEGUNDO Excel (Planilla a controlar)", type=["xlsx", "xls"], key="ncm_b")
-
     if archivo_a and archivo_b:
         try:
             df_a = pd.read_excel(archivo_a, dtype=str)
