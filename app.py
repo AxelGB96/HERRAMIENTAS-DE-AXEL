@@ -8,7 +8,7 @@ st.set_page_config(page_title="Portal de Control Aduanero", layout="wide")
 st.title("Portal Integral de Control y Extracción")
 
 tab1, tab2, tab3, tab4 = st.tabs([
-    "1. Comparador Códigos y NCM",
+    "1. Comparador Códigos/NCM contra Catálogo",
     "2. PDF Certificado -> Excel",
     "3. Control Excel vs Excel (Subitem)",
     "4. Control Excel vs XML"
