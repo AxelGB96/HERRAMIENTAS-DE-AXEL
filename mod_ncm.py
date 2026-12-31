@@ -51,6 +51,7 @@ def mostrar():
                 with st.spinner("Comparando planillas..."):
                     df_a_proc = df_a.copy()
                     df_a_proc["_cod_norm"] = df_a_proc[col_cod_a].apply(_norm_cod)
+                    df_a_proc["_ncm_norm"] = df_a_proc[col_ncm_a].apply(_norm_ncm)
                     df_a_proc = df_a_proc[df_a_proc["_cod_norm"] != ""].drop_duplicates(subset=["_cod_norm", "_ncm_norm"])
 
                     res_a = (
