@@ -11,6 +11,14 @@ def _norm_cod(val):
 def _norm_ncm(val):
     return "" if pd.isna(val) else re.sub(r"[^0-9A-Za-z]", "", str(val)).upper()
 
+def _buscar_col(cols, nombres):
+    lista = list(cols)
+    for n in nombres:
+        for i, c in enumerate(lista):
+            if str(c).strip().upper() == n.upper():
+                return i
+    return 0
+
 def mostrar():
     st.subheader("Comparador de Códigos/NCM contra Catálogo")
 
@@ -19,6 +27,7 @@ def mostrar():
         archivo_a = st.file_uploader("1. Subí el PRIMER Excel (Base / Referencia)", type=["xlsx", "xls"], key="ncm_a")
     with col2:
         archivo_b = st.file_uploader("2. Subí el SEGUNDO Excel (Planilla a controlar)", type=["xlsx", "xls"], key="ncm_b")
+
     if archivo_a and archivo_b:
         try:
             df_a = pd.read_excel(archivo_a, dtype=str)
@@ -26,14 +35,6 @@ def mostrar():
 
             st.divider()
             st.markdown("**Configuración de Columnas**")
-
-            def _buscar_col(cols, nombres):
-                lista = list(cols)
-                for n in nombres:
-                    for i, c in enumerate(lista):
-                        if str(c).strip().upper() == n.upper():
-                            return i
-                return 0
 
             c1, c2 = st.columns(2)
             with c1:
@@ -45,9 +46,11 @@ def mostrar():
 
                 col_cod_b = st.selectbox("Columna de CÓDIGO en Excel 2 (A controlar):", df_b.columns, index=idx_cod_b, key="ncm_codb")
                 col_ncm_b = st.selectbox("Columna de NCM en Excel 2 (A controlar):", df_b.columns, index=idx_ncm_b, key="ncm_ncmb")
+
+            if st.button("Procesar y Generar Control", type="primary", key="ncm_btn"):
+                with st.spinner("Comparando planillas..."):
                     df_a_proc = df_a.copy()
                     df_a_proc["_cod_norm"] = df_a_proc[col_cod_a].apply(_norm_cod)
-                    df_a_proc["_ncm_norm"] = df_a_proc[col_ncm_a].apply(_norm_ncm)
                     df_a_proc = df_a_proc[df_a_proc["_cod_norm"] != ""].drop_duplicates(subset=["_cod_norm", "_ncm_norm"])
 
                     res_a = (
