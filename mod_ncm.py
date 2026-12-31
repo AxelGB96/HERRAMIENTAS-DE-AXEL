@@ -27,19 +27,24 @@ def mostrar():
             st.divider()
             st.markdown("**Configuración de Columnas**")
 
+            def _buscar_col(cols, nombres):
+                lista = list(cols)
+                for n in nombres:
+                    for i, c in enumerate(lista):
+                        if str(c).strip().upper() == n.upper():
+                            return i
+                return 0
+
             c1, c2 = st.columns(2)
             with c1:
-                col_cod_a = st.selectbox("Columna de CÓDIGO en Excel 1 (Base):", df_a.columns, key="ncm_coda")
-                col_ncm_a = st.selectbox("Columna de NCM en Excel 1 (Base):", df_a.columns, key="ncm_ncma")
+                col_cod_a = st.selectbox("Columna de CÓDIGO en Excel 1 (Base):", df_a.columns, index=_buscar_col(df_a.columns, ["Codigo", "Código", "MODELO"]), key="ncm_coda")
+                col_ncm_a = st.selectbox("Columna de NCM en Excel 1 (Base):", df_a.columns, index=_buscar_col(df_a.columns, ["P.Arancelaria", "P. Arancelaria", "NCM"]), key="ncm_ncma")
             with c2:
-                idx_cod_b = list(df_b.columns).index(col_cod_a) if col_cod_a in df_b.columns else 0
-                idx_ncm_b = list(df_b.columns).index(col_ncm_a) if col_ncm_a in df_b.columns else 0
+                idx_cod_b = list(df_b.columns).index(col_cod_a) if col_cod_a in df_b.columns else _buscar_col(df_b.columns, ["Codigo", "Código", "MODELO"])
+                idx_ncm_b = list(df_b.columns).index(col_ncm_a) if col_ncm_a in df_b.columns else _buscar_col(df_b.columns, ["P.Arancelaria", "P. Arancelaria", "NCM"])
 
                 col_cod_b = st.selectbox("Columna de CÓDIGO en Excel 2 (A controlar):", df_b.columns, index=idx_cod_b, key="ncm_codb")
                 col_ncm_b = st.selectbox("Columna de NCM en Excel 2 (A controlar):", df_b.columns, index=idx_ncm_b, key="ncm_ncmb")
-
-            if st.button("Procesar y Generar Control", type="primary", key="ncm_btn"):
-                with st.spinner("Comparando planillas..."):
                     df_a_proc = df_a.copy()
                     df_a_proc["_cod_norm"] = df_a_proc[col_cod_a].apply(_norm_cod)
                     df_a_proc["_ncm_norm"] = df_a_proc[col_ncm_a].apply(_norm_ncm)
